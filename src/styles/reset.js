@@ -4,7 +4,7 @@ export const GlobalResetStyle = css`
   html,
   body,
   #root {
-    background-color: #fdffeeff;
+    background-color: #181817ff;
     width: 100%;
     height: 100%;
     margin: 0;

@@ -11,11 +11,15 @@ import ProbabilityButton from "./Random";
 
 function App() {
   const [currentStage, setCurrentStage] = useState(1);
+  const [currentRate, setCurrentRate] = useState(100);
   const [resultStatus, setResultStatus] = useState("initial");
   const handleStageUpdate = (data) => {
-    setCurrentStage(data.stage); // App.jsx의 currentStage 상태 업데이트
+    setCurrentStage(data.stage);
     setResultStatus(data.result);
-    console.log(`App.jsx 수신 : ${data.stage}단계, 결과 ${data.result}`);
+    setCurrentRate(data.rate);
+    console.log(
+      `App.jsx 수신 : ${data.stage}단계, 성공 확률 : ${data.rate} 결과 ${data.result}`
+    );
 
     setTimeout(() => {
       setResultStatus("initial");
@@ -32,6 +36,7 @@ function App() {
         result={resultStatus}
       />
       <SwordName>{currentStage}단계 검</SwordName>
+      <EnhanceRate>성공 확률 {currentRate}%</EnhanceRate>
       <hr />
       <ProbabilityButton onStageRead={handleStageUpdate} />
     </ContainerDiv>
@@ -43,7 +48,6 @@ export default App;
 const ContainerDiv = styled.div`
   display: flex;
   gap: 10px;
-  height: 100vh;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -52,12 +56,12 @@ const ContainerDiv = styled.div`
   ${(props) => {
     if (props.result === "SUCCESS") {
       return `
-        background-color: #a3faa3ff; 
+        background-color: #a3faa3; 
             `;
     }
     if (props.result === "FAILURE") {
       return `
-        background-color: #f7b7b7ff; 
+        background-color: #f7b7b7; 
             `;
     }
     return `
@@ -83,4 +87,9 @@ const SwordName = styled.h3`
   display: flex;
   justify-content: center;
   align-items: center;
+`;
+
+const EnhanceRate = styled.h3`
+  font: 15px;
+  font-weight: 600;
 `;

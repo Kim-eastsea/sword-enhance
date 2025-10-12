@@ -15,10 +15,12 @@ function ProbabilityButton({ onStageRead }) {
 
   const notifyParent = (newStage, resultType) => {
     setStage(newStage);
+    const cR = calculateSuccessRate(newStage);
     if (onStageRead) {
       onStageRead({
         stage: newStage,
         result: resultType,
+        rate: cR,
       });
     }
   };
@@ -26,12 +28,12 @@ function ProbabilityButton({ onStageRead }) {
     const randomNumber = Math.random() * 100;
     if (randomNumber <= currentRate) {
       const newStage = stage + 1;
-      notifyParent(newStage, "SUCCESS");
+      notifyParent(newStage, "SUCCESS", currentRate);
       const msg = `🎉 ${newStage}단계로 상승!`;
       setResultMessage(msg);
     } else {
       const newStage = 1;
-      notifyParent(newStage, "FAILURE");
+      notifyParent(newStage, "FAILURE", currentRate);
       const msg = `😭 앗 태초마을이야!`;
       setResultMessage(msg);
     }
@@ -52,14 +54,11 @@ function ProbabilityButton({ onStageRead }) {
   };
   return (
     <EnhanceDiv>
-      <h1>현재 강화 단계: {stage}단계</h1>
-      <h3>성공 확률: {currentRate}%</h3>
-
       <EnhanceButton onClick={handleProbabilityCheck} disabled={stage >= 20}>
-        확률 체크 및 다음 단계 시도
+        강화
       </EnhanceButton>
 
-      <ResultText className="result-text">{resultMessage}</ResultText>
+      <ResultText>{resultMessage}</ResultText>
       <SellButton onClick={handleSell}>판매</SellButton>
     </EnhanceDiv>
   );
